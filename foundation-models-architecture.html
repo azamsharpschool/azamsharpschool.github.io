@@ -1,0 +1,1021 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Foundation Models — Patterns and Practices for Building Intelligent Applications</title>
+
+  <meta name="description" content="Learn how to build intelligent Swift applications using Apple's Foundation Models framework. A practical guide by Mohammad Azam." />
+
+  <style>
+    :root {
+      --ink: #071747;
+      --ink2: #192d56;
+      --muted: rgba(7, 23, 71, 0.74);
+      --muted2: rgba(7, 23, 71, 0.58);
+
+      --paper: #ffffff;
+      --mist: #fff8ed;
+      --line: rgba(7, 23, 71, 0.14);
+      --soft: rgba(7, 23, 71, 0.08);
+
+      --accentA: #f45108;
+      --accentB: #f5b34b;
+      --accentC: #a9c7e9;
+
+      --ctaA: #e94b00;
+      --ctaB: #bd3900;
+      --ctaInk: #ffffff;
+
+      --radius: 18px;
+      --radius2: 22px;
+      --max: 980px;
+
+      --font: ui-sans-serif, system-ui, -apple-system,
+              Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(
+          ellipse at 90% 0%,
+          rgba(169, 199, 233, 0.38),
+          transparent 35%
+        ),
+        radial-gradient(
+          ellipse at 0% 35%,
+          rgba(245, 179, 75, 0.12),
+          transparent 40%
+        ),
+        var(--mist);
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      position: relative;
+    }
+
+    header {
+      padding: 24px 0 12px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .brand strong {
+      font-size: 15px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--muted2);
+      margin-top: 5px;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 160ms ease;
+    }
+
+    .nav a:hover {
+      border-color: var(--soft);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 40px 0 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: var(--muted2);
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      font-weight: 650;
+      text-transform: uppercase;
+    }
+
+    .kicker i {
+      width: 40px;
+      height: 2px;
+      background: var(--accentA);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(36px, 4.6vw, 56px);
+      letter-spacing: -1.8px;
+      line-height: 1.08;
+    }
+
+    h1 .highlight {
+      color: var(--accentA);
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 60ch;
+      font-size: 15.5px;
+    }
+
+    /* Buttons */
+
+    .cta-wrap {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--ink);
+      font-weight: 650;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 180ms ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn.buy {
+      padding: 16px 28px;
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--ctaInk);
+      background: linear-gradient(
+        135deg,
+        var(--ctaA),
+        var(--ctaB)
+      );
+      border: 1px solid rgba(190, 60, 0, 0.25);
+      box-shadow: 0 14px 32px rgba(244, 81, 8, 0.20);
+    }
+
+    .btn.buy:hover {
+      box-shadow: 0 18px 38px rgba(244, 81, 8, 0.30);
+    }
+
+    .book-meta {
+      margin-top: 18px;
+      color: var(--muted2);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* 3D Book Cover */
+
+    .cover-card {
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cover {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .cover img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(
+        0 20px 24px rgba(7, 23, 71, 0.14)
+      );
+      transition: transform 0.3s ease;
+    }
+
+    .cover img:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Sections */
+
+    .section {
+      padding: 28px 0 12px;
+      position: relative;
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 21px;
+      letter-spacing: -0.4px;
+    }
+
+    .section p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+      max-width: 86ch;
+    }
+
+    .section p + p {
+      margin-top: 14px;
+    }
+
+    /* Chapters */
+
+    .chapters {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .chapter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--soft);
+      background: rgba(255, 255, 255, 0.68);
+      transition: 180ms ease;
+    }
+
+    .chapter:hover {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(244, 81, 8, 0.25);
+    }
+
+    .chapter strong {
+      font-size: 14px;
+      color: var(--ink2);
+      font-weight: 650;
+    }
+
+    .chapter-number {
+      color: var(--accentA);
+      font-size: 12px;
+      font-weight: 750;
+      min-width: 28px;
+    }
+
+    .chapter-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.tag.available {
+  background: #e7f2e9;
+  color: #27633b;
+  border: 1px solid #cce3d1;
+}
+
+.tag.coming-soon {
+  background: #fff0dc;
+  color: #995000;
+  border: 1px solid #f5d5a8;
+}
+
+    .tag.planned {
+      background: rgba(245, 179, 75, 0.15);
+      color: #8a4700;
+      border-color: rgba(245, 179, 75, 0.35);
+    }
+
+    /* Feature Cards */
+
+    .bullets {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .b {
+      padding: 15px;
+      border-radius: 14px;
+      border: 1px solid var(--soft);
+      background: rgba(255, 255, 255, 0.66);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .b strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    /* Final Call to Action */
+
+    .final-cta {
+      margin-top: 32px;
+      padding: 32px;
+      border-radius: var(--radius2);
+      border: 1px solid var(--soft);
+      background:
+        linear-gradient(
+          135deg,
+          rgba(245, 179, 75, 0.12),
+          rgba(169, 199, 233, 0.18)
+        ),
+        rgba(255, 255, 255, 0.5);
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      letter-spacing: -0.7px;
+    }
+
+    .final-cta p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .final-cta .cta-wrap {
+      justify-content: center;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 30px 0 40px;
+      color: var(--muted2);
+      font-size: 12px;
+    }
+
+    footer .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--soft);
+      padding-top: 18px;
+    }
+
+    footer a {
+      color: var(--ink2);
+      text-decoration: none;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cover {
+        max-width: 360px;
+      }
+
+      .bullets {
+        grid-template-columns: 1fr;
+      }
+
+      .cover-card {
+        padding: 20px 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        width: calc(100% - 32px);
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .navlinks {
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding-top: 24px;
+      }
+
+      .chapter {
+        align-items: flex-start;
+      }
+
+      .final-cta {
+        padding: 24px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+
+      .cover img:hover,
+      .btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <header>
+      <nav class="nav" aria-label="Main navigation">
+
+        <div class="brand">
+          <strong>Foundation Models</strong>
+          <span>
+            Patterns and Practices for Building Intelligent Applications
+          </span>
+        </div>
+
+        <div class="navlinks">
+          <a href="#chapters">Chapters</a>
+          <a href="#audience">Audience</a>
+          <a href="#buy">Get the Book</a>
+        </div>
+
+      </nav>
+    </header>
+
+    <!-- Hero -->
+
+    <main>
+
+      <section class="hero" id="buy">
+
+        <div class="hero-grid">
+
+          <div>
+
+            <div class="kicker">
+              <i></i>
+              Build intelligent applications with Swift
+            </div>
+
+            <h1>
+              Build Intelligent Swift Applications.
+              <span class="highlight">Go Beyond Chatbots.</span>
+            </h1>
+
+            <p class="sub">
+              A practical guide to building intelligent applications
+              using Apple's Foundation Models framework.
+              Learn how to integrate generative AI into your Swift
+              applications using guided generation, tool calling,
+              custom data, image understanding, dynamic profiles,
+              intelligent routing and model evaluations.
+            </p>
+
+           <div class="cta-wrap">
+  <div class="actions">
+
+    <a href="YOUR_TEACHABLE_PURCHASE_URL"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn buy">
+      Buy Ebook — $39
+    </a>
+
+  
+
+  </div>
+</div>
+
+            <div class="book-meta">
+              <strong>Coming Soon</strong>
+              &nbsp;•&nbsp; iOS 27
+              &nbsp;•&nbsp; Xcode 27
+            </div>
+
+            <section class="section" id="book-details">
+
+              <h2>Book Details</h2>
+
+              <p>
+                Foundation Models is a practical guide for Swift
+                developers who want to move beyond simple AI demos
+                and build intelligent applications that are flexible,
+                maintainable and testable.
+              </p>
+
+              <p>
+                Instead of treating the language model as a black box,
+                you will learn how to integrate its capabilities into
+                your existing application architecture.
+              </p>
+
+            </section>
+
+          </div>
+
+          <!-- 3D Book Cover -->
+
+          <aside class="cover-card" aria-label="Book cover">
+
+            <div class="cover">
+
+              <img
+                src="/images/foundation-models-3d-cover.png"
+                alt="Foundation Models: Patterns and Practices for Building Intelligent Applications by Mohammad Azam"
+                fetchpriority="high"
+              />
+
+            </div>
+
+          </aside>
+
+        </div>
+
+      </section>
+
+      <!-- iOS 27 -->
+
+      <section class="section" id="ios27">
+
+        <h2>Designed for iOS 27</h2>
+
+        <p>
+          Explore the capabilities of Apple's Foundation Models
+          framework through practical examples using Swift,
+          SwiftUI and SwiftData.
+        </p>
+
+        <div class="bullets">
+
+          <div class="b">
+            <strong>Guided Generation</strong>
+            Generate structured responses using native Swift types,
+            @Generable and @Guide.
+          </div>
+
+          <div class="b">
+            <strong>Tool Calling</strong>
+            Extend the capabilities of language models by connecting
+            them to external APIs and application functionality.
+          </div>
+
+          <div class="b">
+            <strong>Image Understanding</strong>
+            Build applications that analyze images and answer
+            questions about their contents.
+          </div>
+
+          <div class="b">
+            <strong>Dynamic Profiles</strong>
+            Configure instructions and tools for different domains
+            and application requirements.
+          </div>
+
+          <div class="b">
+            <strong>Intelligent Routing</strong>
+            Route user requests to appropriate profiles, tools
+            and specialized application functionality.
+          </div>
+
+          <div class="b">
+            <strong>Model Evaluations</strong>
+            Measure the quality of generated responses using
+            datasets, custom metrics and model judges.
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Chapters -->
+
+      <section class="section" id="chapters">
+
+        <h2>Chapters</h2>
+
+        <p>
+          Explore the current table of contents.
+          The book progresses from fundamental concepts to
+          advanced patterns for building intelligent applications.
+        </p>
+
+        <div class="chapters">
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">01</span>
+              <strong>Introduction to the Foundation Models Framework</strong>
+              
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">02</span>
+              <strong>Understanding Sessions, Prompts and Instructions</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">03</span>
+              <strong>Designing Generable Models</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">04</span>
+              <strong>Integrating Foundation Models with SwiftUI</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">05</span>
+              <strong>Persisting Generated Responses with SwiftData</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">06</span>
+              <strong>Extending Foundation Models with Tools</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">07</span>
+              <strong>Using Foundation Models with Your Own Data</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">08</span>
+              <strong>Working with Images</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">09</span>
+              <strong>Designing Domain Specific Profiles</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">10</span>
+              <strong>Intelligent Routing</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">11</span>
+              <strong>Managing Context and Improving Performance</strong>
+            </div>
+            <span class="tag planned">Planned</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">12</span>
+              <strong>Customizing Foundation Models with Adapters</strong>
+            </div>
+            <span class="tag planned">Planned</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">13</span>
+              <strong>Content Tagging</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">14</span>
+              <strong>Testing and Evaluating Foundation Models</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Real World Applications -->
+
+      <section class="section" id="applications">
+
+        <h2>Build Real-World Intelligent Applications</h2>
+
+        <p>
+          Throughout the book, you will explore practical applications
+          that demonstrate how language models can become an integral
+          part of your application architecture.
+        </p>
+
+        <div class="bullets">
+
+          <div class="b">
+            <strong>Recipe Recommendation App</strong>
+            Generate personalized recipes based on available
+            ingredients and persist generated recipes using SwiftData.
+          </div>
+
+          <div class="b">
+            <strong>AI Travel Assistant</strong>
+            Build an intelligent travel assistant that understands
+            user intent and searches for flights, hotels and attractions.
+          </div>
+
+          <div class="b">
+            <strong>Plant Identification App</strong>
+            Use image understanding to identify plants and provide
+            information about their care.
+          </div>
+
+          <div class="b">
+            <strong>Academic Advisor</strong>
+            Connect a language model to a university course catalog
+            using retrieval augmented generation (RAG).
+          </div>
+
+          <div class="b">
+            <strong>News Content Tagging</strong>
+            Automatically generate relevant tags for news articles
+            using a specialized content tagging model.
+          </div>
+
+          <div class="b">
+            <strong>Model Evaluation System</strong>
+            Evaluate generated responses using deterministic metrics,
+            reference datasets and model judges.
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Audience -->
+
+      <section class="section" id="audience">
+
+        <h2>Who This Book Is For</h2>
+
+        <p>
+          This book is for Swift developers who want to integrate
+          generative AI into their applications and learn practical
+          patterns for building intelligent software.
+        </p>
+
+        <div class="bullets">
+
+          <div class="b">
+            SwiftUI developers who want to integrate on-device
+            language models into their applications.
+          </div>
+
+          <div class="b">
+            iOS developers who want to move beyond simple
+            chatbot applications.
+          </div>
+
+          <div class="b">
+            Developers interested in tool calling, intelligent
+            routing, custom data and AI powered workflows.
+          </div>
+
+          <div class="b">
+            Developers who want to build maintainable, testable
+            and flexible AI application architectures.
+          </div>
+
+        </div>
+
+        <br />
+
+        <p>
+          Familiarity with Swift and SwiftUI is recommended.
+          You do not need a background in machine learning,
+          neural networks or model training to follow along.
+        </p>
+
+      </section>
+
+      <!-- What You'll Get -->
+
+      <section class="section" id="details">
+
+        <h2>What You'll Learn</h2>
+
+        <p>
+          Building intelligent applications involves much more
+          than sending a prompt to a language model.
+          We need to understand how to manage sessions,
+          design structured responses, integrate tools,
+          provide custom data and evaluate the quality of
+          generated responses.
+        </p>
+
+        <p>
+          This book focuses on the architectural decisions
+          that matter when integrating language models into
+          real applications.
+        </p>
+
+        <p>
+          The goal is not to replace traditional software
+          development with artificial intelligence.
+          Instead, you will learn how to combine the strengths
+          of language models with traditional software
+          development techniques.
+        </p>
+
+      </section>
+
+      <!-- Author -->
+
+      <section class="section" id="author">
+
+        <h2>About the Author</h2>
+
+        <p>
+          Mohammad Azam is a software developer, educator,
+          author and founder of AzamSharp School.
+          He has extensive experience building software
+          applications and teaching developers around the world.
+        </p>
+
+        <p>
+          He is also the author of SwiftUI Architecture and
+          SwiftData Architecture. His teaching focuses on
+          simplicity, practical software architecture and
+          building maintainable applications.
+        </p>
+
+      </section>
+
+      <!-- Final CTA -->
+
+      <section class="final-cta">
+
+        <h2>Go Beyond Chatbots.</h2>
+
+        <p>
+          Learn the patterns and practices for building
+          intelligent applications using Apple's Foundation
+          Models framework.
+        </p>
+
+        <div class="cta-wrap">
+          <div class="actions">
+
+            <!-- Replace with purchase URL when available -->
+
+            <a href="#buy" class="btn buy">
+                Buy Ebook — $39
+            </a>
+
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+      <div class="foot">
+
+        <div>
+          &copy; <span id="y"></span> Mohammad Azam
+        </div>
+
+        <div>
+          <a
+            href="https://azamsharp.school"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            azamsharp.school
+          </a>
+        </div>
+
+      </div>
+
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("y").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
