@@ -503,6 +503,50 @@
         transform: none;
       }
     }
+
+    .book-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+  width: 100%;
+}
+
+.book-detail {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 12px;
+  background: rgba(128, 128, 128, 0.05);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.book-detail .detail-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.book-detail h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.book-detail p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .book-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 
@@ -514,7 +558,7 @@
       <nav class="nav" aria-label="Main navigation">
 
         <div class="brand">
-          <strong>Foundation Models</strong>
+          <strong>Foundation Models Architecture</strong>
           <span>
             Patterns and Practices for Building Intelligent Applications
           </span>
@@ -539,11 +583,6 @@
 
           <div>
 
-            <div class="kicker">
-              <i></i>
-              Build intelligent applications with Swift
-            </div>
-
             <h1>
               Build Intelligent Swift Applications.
               <span class="highlight">Go Beyond Chatbots.</span>
@@ -561,42 +600,73 @@
            <div class="cta-wrap">
   <div class="actions">
 
-    <a href="YOUR_TEACHABLE_PURCHASE_URL"
+    <a href="https://azamsharp.teachable.com/purchase?product_id=6968683"
        target="_blank"
        rel="noopener noreferrer"
        class="btn buy">
       Buy Ebook — $39
     </a>
 
-  
+     
 
   </div>
 </div>
 
-            <div class="book-meta">
-              <strong>Coming Soon</strong>
-              &nbsp;•&nbsp; iOS 27
-              &nbsp;•&nbsp; Xcode 27
-            </div>
 
-            <section class="section" id="book-details">
+           <section class="section" id="book-details">
 
-              <h2>Book Details</h2>
+  <h2>Book Details</h2>
 
-              <p>
-                Foundation Models is a practical guide for Swift
-                developers who want to move beyond simple AI demos
-                and build intelligent applications that are flexible,
-                maintainable and testable.
-              </p>
+  <p>
+    Foundation Models is a practical guide for Swift
+    developers who want to move beyond simple AI demos
+    and build intelligent applications that are flexible,
+    maintainable and testable.
+  </p>
 
-              <p>
-                Instead of treating the language model as a black box,
-                you will learn how to integrate its capabilities into
-                your existing application architecture.
-              </p>
+  <p>
+    Instead of treating the language model as a black box,
+    you will learn how to integrate its capabilities into
+    your existing application architecture.
+  </p>
 
-            </section>
+  <div class="book-details-grid">
+
+    <div class="book-detail">
+      <span class="detail-icon">📖</span>
+      <div>
+        <h3>15 Chapters</h3>
+        <p>Fundamental to advanced concepts</p>
+      </div>
+    </div>
+
+    <div class="book-detail">
+      <span class="detail-icon">📄</span>
+      <div>
+        <h3>PDF &amp; ePub</h3>
+        <p>Read on your preferred device</p>
+      </div>
+    </div>
+
+    <div class="book-detail">
+      <span class="detail-icon">💻</span>
+      <div>
+        <h3>Complete Source Code</h3>
+        <p>Real-world applications and examples</p>
+      </div>
+    </div>
+
+    <div class="book-detail">
+      <span class="detail-icon">📱</span>
+      <div>
+        <h3>iOS 27 &amp; Xcode 27</h3>
+        <p>Explore the Foundation Models framework</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
 
           </div>
 
@@ -769,9 +839,34 @@
               <span class="tag available">Available</span>
           </div>
 
-          <div class="chapter">
+           <div class="chapter">
             <div class="chapter-title">
               <span class="chapter-number">11</span>
+              <strong>Content Tagging</strong>
+            </div>
+              <span class="tag available">Available</span>
+          </div>
+
+            <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">12</span>
+              <strong>Beyond On-Device Models with Private Cloud Compute</strong>
+            </div>
+              <span class="tag planned">Planned</span>
+          </div>
+
+            <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">13</span>
+              <strong>Customizing Foundation Models with Adapters</strong>
+            </div>
+            <span class="tag planned">Planned</span>
+          </div>
+
+
+          <div class="chapter">
+            <div class="chapter-title">
+              <span class="chapter-number">14</span>
               <strong>Managing Context and Improving Performance</strong>
             </div>
             <span class="tag planned">Planned</span>
@@ -779,23 +874,7 @@
 
           <div class="chapter">
             <div class="chapter-title">
-              <span class="chapter-number">12</span>
-              <strong>Customizing Foundation Models with Adapters</strong>
-            </div>
-            <span class="tag planned">Planned</span>
-          </div>
-
-          <div class="chapter">
-            <div class="chapter-title">
-              <span class="chapter-number">13</span>
-              <strong>Content Tagging</strong>
-            </div>
-              <span class="tag available">Available</span>
-          </div>
-
-          <div class="chapter">
-            <div class="chapter-title">
-              <span class="chapter-number">14</span>
+              <span class="chapter-number">15</span>
               <strong>Testing and Evaluating Foundation Models</strong>
             </div>
               <span class="tag available">Available</span>
@@ -940,23 +1019,28 @@
 
       <section class="section" id="author">
 
-        <h2>About the Author</h2>
+  <h2>About the Author</h2>
 
-        <p>
-          Mohammad Azam is a software developer, educator,
-          author and founder of AzamSharp School.
-          He has extensive experience building software
-          applications and teaching developers around the world.
-        </p>
+  <p>
+    Mohammad Azam is a software developer, educator, author
+    and founder of AzamSharp School with over 20 years of
+    experience in software development.
+  </p>
 
-        <p>
-          He is also the author of SwiftUI Architecture and
-          SwiftData Architecture. His teaching focuses on
-          simplicity, practical software architecture and
-          building maintainable applications.
-        </p>
+  <p>
+    He has taught thousands of developers around the world
+    through his courses, books, workshops and conference
+    presentations.
+  </p>
 
-      </section>
+  <p>
+    He is also the author of SwiftUI Architecture and
+    SwiftData Architecture. His teaching focuses on
+    simplicity, practical software architecture and
+    building maintainable applications.
+  </p>
+
+</section>
 
       <!-- Final CTA -->
 
@@ -975,7 +1059,7 @@
 
             <!-- Replace with purchase URL when available -->
 
-            <a href="#buy" class="btn buy">
+            <a href="https://azamsharp.teachable.com/purchase?product_id=6968683" class="btn buy">
                 Buy Ebook — $39
             </a>
 

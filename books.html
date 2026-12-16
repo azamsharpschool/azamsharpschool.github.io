@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Practical SwiftUI and SwiftData books from AzamSharp School for developers building real-world iOS applications." />
+  <meta name="description"
+    content="Practical SwiftUI and SwiftData books from AzamSharp School for developers building real-world iOS applications." />
   <title>Books — AzamSharp School</title>
 
   <style>
@@ -14,34 +16,52 @@
       --card-2: #14233a;
       --text: #f7f9fc;
       --muted: #a9b6ca;
-      --line: rgba(255,255,255,.09);
+      --line: rgba(255, 255, 255, .09);
       --accent: #6ea8fe;
       --accent-2: #9b7cff;
       --green: #5ee6a8;
-      --shadow: 0 24px 70px rgba(0,0,0,.28);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
       --radius: 22px;
       --max: 1180px;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 85% 10%, rgba(110,168,254,.14), transparent 26rem),
-        radial-gradient(circle at 10% 24%, rgba(155,124,255,.10), transparent 28rem),
+        radial-gradient(circle at 85% 10%, rgba(110, 168, 254, .14), transparent 26rem),
+        radial-gradient(circle at 10% 24%, rgba(155, 124, 255, .10), transparent 28rem),
         var(--bg);
       color: var(--text);
       line-height: 1.55;
     }
 
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    .container { width: min(calc(100% - 40px), var(--max)); margin: auto; }
-    .section { padding: 86px 0; }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max));
+      margin: auto;
+    }
+
+    .section {
+      padding: 86px 0;
+    }
 
     .eyebrow {
       display: inline-flex;
@@ -65,7 +85,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7,16,29,.82);
+      background: rgba(7, 16, 29, .82);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
     }
@@ -84,7 +104,9 @@
       letter-spacing: -.04em;
     }
 
-    .brand span { color: var(--accent); }
+    .brand span {
+      color: var(--accent);
+    }
 
     .nav-links {
       display: flex;
@@ -94,7 +116,9 @@
       font-weight: 700;
     }
 
-    .nav-links a:hover { color: white; }
+    .nav-links a:hover {
+      color: white;
+    }
 
     .nav-actions {
       display: flex;
@@ -116,7 +140,9 @@
       cursor: pointer;
     }
 
-    .btn:hover { transform: translateY(-1px); }
+    .btn:hover {
+      transform: translateY(-1px);
+    }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -125,7 +151,7 @@
 
     .btn-secondary {
       border-color: var(--line);
-      background: rgba(255,255,255,.04);
+      background: rgba(255, 255, 255, .04);
       color: white;
     }
 
@@ -170,22 +196,22 @@
       padding: 28px;
       border-radius: 26px;
       border: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(20,35,58,.94), rgba(13,23,39,.94));
+      background: linear-gradient(180deg, rgba(20, 35, 58, .94), rgba(13, 23, 39, .94));
       box-shadow: var(--shadow);
       transition: .22s ease;
     }
 
     .book-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(110,168,254,.42);
+      border-color: rgba(110, 168, 254, .42);
     }
 
     .book-cover {
       border-radius: 18px;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 20%, rgba(110,168,254,.18), transparent 36%),
-        rgba(255,255,255,.025);
+        radial-gradient(circle at 50% 20%, rgba(110, 168, 254, .18), transparent 36%),
+        rgba(255, 255, 255, .025);
       padding: 18px;
       min-height: 360px;
       display: grid;
@@ -230,7 +256,7 @@
       padding: 6px 9px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(255,255,255,.04);
+      background: rgba(255, 255, 255, .04);
       color: #c8d4e3;
       font-size: 11px;
       font-weight: 800;
@@ -240,7 +266,7 @@
       margin-top: 28px;
       border: 1px solid var(--line);
       border-radius: 26px;
-      background: rgba(255,255,255,.025);
+      background: rgba(255, 255, 255, .025);
       overflow: hidden;
     }
 
@@ -266,7 +292,8 @@
       margin-top: 18px;
     }
 
-    th, td {
+    th,
+    td {
       padding: 18px 22px;
       text-align: left;
       vertical-align: top;
@@ -278,7 +305,7 @@
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: .06em;
-      background: rgba(255,255,255,.025);
+      background: rgba(255, 255, 255, .025);
     }
 
     td {
@@ -286,7 +313,9 @@
       font-size: 14px;
     }
 
-    td strong { color: white; }
+    td strong {
+      color: white;
+    }
 
     .membership-callout {
       margin-top: 30px;
@@ -296,9 +325,9 @@
       gap: 30px;
       padding: 34px;
       border-radius: 24px;
-      border: 1px solid rgba(110,168,254,.24);
+      border: 1px solid rgba(110, 168, 254, .24);
       background:
-        radial-gradient(circle at 80% 10%, rgba(155,124,255,.18), transparent 20rem),
+        radial-gradient(circle at 80% 10%, rgba(155, 124, 255, .18), transparent 20rem),
         linear-gradient(135deg, #0f1f37, #111a2d);
     }
 
@@ -325,9 +354,20 @@
       gap: 30px;
     }
 
-    footer h4 { margin: 0 0 14px; }
-    footer a, footer p { color: var(--muted); font-size: 13px; }
-    footer a { display: block; margin: 8px 0; }
+    footer h4 {
+      margin: 0 0 14px;
+    }
+
+    footer a,
+    footer p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      display: block;
+      margin: 8px 0;
+    }
 
     .copyright {
       margin-top: 40px;
@@ -338,27 +378,83 @@
     }
 
     @media (max-width: 1000px) {
-      .book-grid { grid-template-columns: 1fr; }
-      .book-card { grid-template-columns: .7fr 1.3fr; }
-      .nav-links { display: none; }
+      .book-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .book-card {
+        grid-template-columns: .7fr 1.3fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
     }
 
     @media (max-width: 700px) {
-      .container { width: min(calc(100% - 28px), var(--max)); }
-      .hero { padding-top: 66px; }
-      .hero h1 { font-size: 48px; }
-      .book-card { grid-template-columns: 1fr; padding: 22px; }
-      .book-cover { min-height: auto; }
-      .book-cover img { max-height: 360px; }
-      .membership-callout { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .container {
+        width: min(calc(100% - 28px), var(--max));
+      }
 
-      table, thead, tbody, th, td, tr { display: block; }
-      thead { display: none; }
-      tr { border-top: 1px solid var(--line); }
-      td { border: 0; padding: 8px 22px; }
-      td:first-child { padding-top: 18px; }
-      td:last-child { padding-bottom: 18px; }
+      .hero {
+        padding-top: 66px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .book-card {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+
+      .book-cover {
+        min-height: auto;
+      }
+
+      .book-cover img {
+        max-height: 360px;
+      }
+
+      .membership-callout {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      table,
+      thead,
+      tbody,
+      th,
+      td,
+      tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        border-top: 1px solid var(--line);
+      }
+
+      td {
+        border: 0;
+        padding: 8px 22px;
+      }
+
+      td:first-child {
+        padding-top: 18px;
+      }
+
+      td:last-child {
+        padding-bottom: 18px;
+      }
+
       td::before {
         content: attr(data-label);
         display: block;
@@ -372,8 +468,13 @@
     }
 
     @media (max-width: 520px) {
-      .nav-actions .btn-secondary { display: none; }
-      .footer-grid { grid-template-columns: 1fr; }
+      .nav-actions .btn-secondary {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -464,6 +565,33 @@
               <a class="btn btn-primary" href="swiftdata-architecture.html">View Book →</a>
             </div>
           </article>
+
+<article class="book-card">
+  <div class="book-cover">
+    <img src="/images/foundation-models-3d-cover.png" alt="Foundation Models Architecture book cover">
+  </div>
+
+  <div class="book-content">
+    <span class="eyebrow">Foundation Models</span>
+    <h2>Foundation Models Architecture</h2>
+    <p class="subtitle">Patterns and Practices for Building Intelligent Applications</p>
+    <p class="desc">
+      Go beyond chatbots and learn how to build intelligent Swift applications
+      using guided generation, tool calling, custom data (RAG), image understanding,
+      dynamic profiles, intelligent routing, content tagging, and model evaluations.
+    </p>
+
+    <div class="book-tags">
+      <span class="tag">Generative AI</span>
+      <span class="tag">Tool Calling</span>
+      <span class="tag">Intelligent Routing</span>
+    </div>
+
+    <a class="btn btn-primary" href="foundation-models-architecture.html">View Book →</a>
+  </div>
+</article>
+
+
         </div>
 
         <div class="compare">
@@ -509,6 +637,20 @@
                   and manage persistent data.
                 </td>
               </tr>
+
+              <tr>
+                <td data-label="Book"><strong>Foundation Models Architecture</strong></td>
+                <td data-label="Focus">
+                  Guided generation, tool calling, custom data (RAG), image understanding,
+                  dynamic profiles, intelligent routing, content tagging, and model evaluations.
+                </td>
+                <td data-label="Best For">
+                  Swift developers who want to go beyond chatbots and build intelligent,
+                  maintainable, and testable applications using Apple's Foundation Models framework.
+                </td>
+              </tr>
+
+
             </tbody>
           </table>
         </div>
@@ -562,4 +704,5 @@
     </div>
   </footer>
 </body>
+
 </html>
