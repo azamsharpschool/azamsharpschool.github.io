@@ -440,6 +440,15 @@
       .sale-course-footer .btn { width: 100%; }
     }
 
+  
+    /* Course sale pricing */
+    .float-thumb.actual-hero { position: relative; }
+    .course-sale-badge { position: absolute; top: 14px; right: 14px; z-index: 2; background: #b91c1c; color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; box-shadow: 0 3px 12px rgba(0,0,0,.25); }
+    .catalog-grid .course-meta { align-items: center; }
+    .course-pricing { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 4px 9px; }
+    .course-old-price { color: var(--muted); font-size: 14px; text-decoration-thickness: 2px; }
+    .course-new-price { color: var(--green); font-size: 25px; font-weight: 900; line-height: 1.1; }
+    .course-saving { flex-basis: 100%; color: var(--green); font-size: 11px; font-weight: 700; text-align: right; }
   </style>
 </head>
 <body>
@@ -448,7 +457,7 @@
       <nav>
         <a class="brand" href="#">Azam<span>Sharp</span></a>
         <div class="nav-links">
-          <a href="#courses">Courses</a>
+          <a href="#all-courses">Courses</a>
           <a href="books.html">Books</a>
           <a href="https://azamsharp.teachable.com/p/1-on-1-coaching">1-on-1 Coaching</a>
           <a href="workshops.html">Workshops</a>
@@ -477,7 +486,7 @@
             architecture, testing, and server-side Swift.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#courses">Explore Courses →</a>
+            <a class="btn btn-primary" href="#all-courses">Explore Courses →</a>
             <a class="btn btn-secondary" href="#membership">Become a Member</a>
           </div>
           <div class="hero-proof">
@@ -492,15 +501,15 @@
           <div class="glow"></div>
           <div class="course-stack">
             <div class="float-card">
-              <div class="float-thumb actual-hero" style="background-image: linear-gradient(180deg, rgba(7,16,29,.05), rgba(7,16,29,.88)), url('images/foundation-models-chat.png');"><small>APPLE INTELLIGENCE</small><strong>Build an AI Chat App with Apple Foundation Models</strong></div>
+              <div class="float-thumb actual-hero" style="background-image: linear-gradient(180deg, rgba(7,16,29,.05), rgba(7,16,29,.88)), url('images/foundation-models-chat.png');"><span class="course-sale-badge">Sale</span><small>APPLE INTELLIGENCE</small><strong>Build an AI Chat App with Apple Foundation Models</strong></div>
               <div class="float-meta"><span>SwiftUI + AI</span><span>New</span></div>
             </div>
             <div class="float-card">
-              <div class="float-thumb actual-hero" style="background-image: linear-gradient(180deg, rgba(7,16,29,.05), rgba(7,16,29,.88)), url('images/swiftdata-bootcamp.png');"><small>SWIFTDATA</small><strong>SwiftData Bootcamp</strong></div>
+              <div class="float-thumb actual-hero" style="background-image: linear-gradient(180deg, rgba(7,16,29,.05), rgba(7,16,29,.88)), url('images/swiftdata-bootcamp.png');"><span class="course-sale-badge">Sale</span><small>SWIFTDATA</small><strong>SwiftData Bootcamp</strong></div>
               <div class="float-meta"><span>Persistence</span><span>Popular</span></div>
             </div>
             <div class="float-card">
-              <div class="float-thumb actual-hero" style="background-image: linear-gradient(180deg, rgba(7,16,29,.05), rgba(7,16,29,.88)), url('images/practical-machine-learning.png');"><small>AI &amp; MACHINE LEARNING</small><strong>Practical AI and Machine Learning Projects in Python</strong></div>
+              <div class="float-thumb actual-hero" style="background-image: linear-gradient(180deg, rgba(7,16,29,.05), rgba(7,16,29,.88)), url('images/practical-machine-learning.png');"><span class="course-sale-badge">Sale</span><small>AI &amp; MACHINE LEARNING</small><strong>Practical AI and Machine Learning Projects in Python</strong></div>
               <div class="float-meta"><span>Python</span><span>Projects</span></div>
             </div>
           </div>
@@ -591,7 +600,7 @@
             <span class="eyebrow">Complete catalog</span>
             <h2>All courses at AzamSharp School.</h2>
           </div>
-          <p>27 courses and member resources from the current AzamSharp School catalog. Every card uses your existing course artwork and destination link.</p>
+          <p>Explore practical courses for every skill level. All individually priced courses are now under $50.</p>
         </div>
         <div class="course-grid catalog-grid">
 <a class="course-card" href="https://azamsharp.teachable.com/p/azamsharp-pro-for-all-content">
@@ -600,112 +609,112 @@
     </a>
 
     <a class="course-card" href="https://azamsharp.teachable.com/p/jev-fundamentals-building-intelligent-decision-systems">
-      <div class="course-image actual"><img src="images/jev.png" alt="Jev Fundamentals"><span class="badge">AI</span></div>
+      <div class="course-image actual"><img src="images/jev.png" alt="Jev Fundamentals"><span class="badge">AI</span><span class="course-sale-badge">Sale</span></div>
 <div class="course-body">
   <h3>Jev Fundamentals</h3>
   <p>Build intelligent decision systems with TypeSafe AI’s Jev. Learn to turn unstructured data into structured choices and scores using the API, JavaScript SDK, and Python SDK.</p>
   <div class="course-meta">
     <span>AI + Decision Systems</span>
-    <span>$89</span>
+    <span class="course-pricing"><del class="course-old-price">$89</del><strong class="course-new-price">$39</strong><small class="course-saving">Save $50</small></span>
   </div>
 </div>
     </a>
 
 <a class="course-card" href="https://azamsharp.teachable.com/p/azamsharp-teachable-com-p-build-an-ai-chat-app-with-apple-foundation-models">
-      <div class="course-image actual"><img src="images/foundation-models-chat.png" alt="Build an AI Chat App with Apple Foundation Models"><span class="badge">AI + IOS</span></div>
-      <div class="course-body"><h3>Build an AI Chat App with Apple Foundation Models</h3><p>Build a complete SwiftUI AI chat app using Apple’s Foundation Models framework, structured responses, custom tools, intent classification, multiple…</p><div class="course-meta"><span>AI + iOS</span><span>$89</span></div></div>
+      <div class="course-image actual"><img src="images/foundation-models-chat.png" alt="Build an AI Chat App with Apple Foundation Models"><span class="badge">AI + IOS</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Build an AI Chat App with Apple Foundation Models</h3><p>Build a complete SwiftUI AI chat app using Apple’s Foundation Models framework, structured responses, custom tools, intent classification, multiple…</p><div class="course-meta"><span>AI + iOS</span><span class="course-pricing"><del class="course-old-price">$89</del><strong class="course-new-price">$39</strong><small class="course-saving">Save $50</small></span></div></div>
     </a>
 
 
 
 
 <a class="course-card" href="https://azamsharp.teachable.com/p/practical-machine-learning-projects-in-python">
-      <div class="course-image actual"><img src="images/practical-machine-learning.png" alt="Practical AI and Machine Learning Projects in Python"><span class="badge">MACHINE LEARNING</span></div>
-      <div class="course-body"><h3>Practical AI and Machine Learning Projects in Python</h3><p>Learn how to build real world AI and machine learning projects using Python, Scikit-learn, TensorFlow, and Keras. Train models, preprocess datasets,…</p><div class="course-meta"><span>Machine Learning</span><span>$149</span></div></div>
+      <div class="course-image actual"><img src="images/practical-machine-learning.png" alt="Practical AI and Machine Learning Projects in Python"><span class="badge">MACHINE LEARNING</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Practical AI and Machine Learning Projects in Python</h3><p>Learn how to build real world AI and machine learning projects using Python, Scikit-learn, TensorFlow, and Keras. Train models, preprocess datasets,…</p><div class="course-meta"><span>Machine Learning</span><span class="course-pricing"><del class="course-old-price">$149</del><strong class="course-new-price">$49</strong><small class="course-saving">Save $100</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/hummingbird-fundamentals">
       <div class="course-image actual"><img src="images/hummingbird-image.png" alt="Hummingbird Fundamentals - Build REST APIs in Swift"><span class="badge">FULL STACK</span></div>
       <div class="course-body"><h3>Hummingbird Fundamentals - Build REST APIs in Swift</h3><p>Learn to build fast, scalable REST APIs using Hummingbird. Configure routing, connect databases, handle authentication, and deploy production ready…</p><div class="course-meta"><span>Full Stack</span><span>$19.99</span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/storekit-2-for-in-app-purchases-and-subscriptions">
-      <div class="course-image actual"><img src="images/storekit2.png" alt="StoreKit for In App Purchases and Subscriptions"><span class="badge">STOREKIT</span></div>
-      <div class="course-body"><h3>StoreKit for In App Purchases and Subscriptions</h3><p>Learn to implement in app purchases and subscriptions with StoreKit 2, configure App Store Connect products, manage entitlements, and build revenue…</p><div class="course-meta"><span>StoreKit</span><span>$149</span></div></div>
+      <div class="course-image actual"><img src="images/storekit2.png" alt="StoreKit for In App Purchases and Subscriptions"><span class="badge">STOREKIT</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>StoreKit for In App Purchases and Subscriptions</h3><p>Learn to implement in app purchases and subscriptions with StoreKit 2, configure App Store Connect products, manage entitlements, and build revenue…</p><div class="course-meta"><span>StoreKit</span><span class="course-pricing"><del class="course-old-price">$149</del><strong class="course-new-price">$39</strong><small class="course-saving">Save $110</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/azamsharp-teachable-com-p-machine-learning-bootcamp-for-complete-beginners">
-      <div class="course-image actual"><img src="images/ml-bootcamp.png" alt="Machine Learning Bootcamp for Complete Beginners"><span class="badge">MACHINE LEARNING</span></div>
-      <div class="course-body"><h3>Machine Learning Bootcamp for Complete Beginners</h3><p>Learn Python, data handling, and core machine learning algorithms step by step. Build real projects, including a Flask web app, and gain hands-on…</p><div class="course-meta"><span>Machine Learning</span><span>$149</span></div></div>
+      <div class="course-image actual"><img src="images/ml-bootcamp.png" alt="Machine Learning Bootcamp for Complete Beginners"><span class="badge">MACHINE LEARNING</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Machine Learning Bootcamp for Complete Beginners</h3><p>Learn Python, data handling, and core machine learning algorithms step by step. Build real projects, including a Flask web app, and gain hands-on…</p><div class="course-meta"><span>Machine Learning</span><span class="course-pricing"><del class="course-old-price">$149</del><strong class="course-new-price">$49</strong><small class="course-saving">Save $100</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/getting-started-with-the-foundation-models-framework">
-      <div class="course-image actual"><img src="images/foundation-models-framework.png" alt="Getting Started with the Foundation Models Framework"><span class="badge">AI + IOS</span></div>
-      <div class="course-body"><h3>Getting Started with the Foundation Models Framework</h3><p>Learn to harness Apple’s new Foundation Models Framework to build intelligent SwiftUI apps—interact with AI, stream responses, use guided generation,…</p><div class="course-meta"><span>AI + iOS</span><span>$197</span></div></div>
+      <div class="course-image actual"><img src="images/foundation-models-framework.png" alt="Getting Started with the Foundation Models Framework"><span class="badge">AI + IOS</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Getting Started with the Foundation Models Framework</h3><p>Learn to harness Apple’s new Foundation Models Framework to build intelligent SwiftUI apps—interact with AI, stream responses, use guided generation,…</p><div class="course-meta"><span>AI + iOS</span><span class="course-pricing"><del class="course-old-price">$197</del><strong class="course-new-price">$49</strong><small class="course-saving">Save $148</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/machine-learning-with-python-core-ml-and-vapor">
-      <div class="course-image actual"><img src="images/ml-vapor.png" alt="Deploying Machine Learning Models Using Vapor and Core ML"><span class="badge">MACHINE LEARNING</span></div>
-      <div class="course-body"><h3>Deploying Machine Learning Models Using Vapor and Core ML</h3><p>Learn to train ML models in Python, convert to Core ML, integrate with SwiftUI apps, and deploy using Vapor—an end-to-end course for intelligent,…</p><div class="course-meta"><span>Machine Learning</span><span>$149</span></div></div>
+      <div class="course-image actual"><img src="images/ml-vapor.png" alt="Deploying Machine Learning Models Using Vapor and Core ML"><span class="badge">MACHINE LEARNING</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Deploying Machine Learning Models Using Vapor and Core ML</h3><p>Learn to train ML models in Python, convert to Core ML, integrate with SwiftUI apps, and deploy using Vapor—an end-to-end course for intelligent,…</p><div class="course-meta"><span>Machine Learning</span><span class="course-pricing"><del class="course-old-price">$149</del><strong class="course-new-price">$39</strong><small class="course-saving">Save $110</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/the-complete-guide-to-concurrency-in-swift">
-      <div class="course-image actual"><img src="images/concurrency-fundamentals.png" alt="Concurrency Fundamentals in Swift"><span class="badge">SWIFT</span></div>
-      <div class="course-body"><h3>Concurrency Fundamentals in Swift</h3><p>Build faster, smoother, and more responsive iOS apps using Swift’s modern concurrency model. Learn async/await, Tasks, and Actors to write safer,…</p><div class="course-meta"><span>Swift</span><span>$149</span></div></div>
+      <div class="course-image actual"><img src="images/concurrency-fundamentals.png" alt="Concurrency Fundamentals in Swift"><span class="badge">SWIFT</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Concurrency Fundamentals in Swift</h3><p>Build faster, smoother, and more responsive iOS apps using Swift’s modern concurrency model. Learn async/await, Tasks, and Actors to write safer,…</p><div class="course-meta"><span>Swift</span><span class="course-pricing"><del class="course-old-price">$149</del><strong class="course-new-price">$39</strong><small class="course-saving">Save $110</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/pragmatic-testing-in-ios">
-      <div class="course-image actual"><img src="images/pragmatic-testing.png" alt="Pragmatic Testing in iOS"><span class="badge">TESTING</span></div>
-      <div class="course-body"><h3>Pragmatic Testing in iOS</h3><p>Learn to write effective tests with confidence, covering TDD, stubs, mocks, UI testing, and view logic testing. Improve stability, maintainability, and…</p><div class="course-meta"><span>Testing</span><span>$149</span></div></div>
+      <div class="course-image actual"><img src="images/pragmatic-testing.png" alt="Pragmatic Testing in iOS"><span class="badge">TESTING</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Pragmatic Testing in iOS</h3><p>Learn to write effective tests with confidence, covering TDD, stubs, mocks, UI testing, and view logic testing. Improve stability, maintainability, and…</p><div class="course-meta"><span>Testing</span><span class="course-pricing"><del class="course-old-price">$149</del><strong class="course-new-price">$39</strong><small class="course-saving">Save $110</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/build-gardening-app-using-swiftui-swiftdata">
-      <div class="course-image actual"><img src="images/green-thumb-logo.png" alt="Build Gardening App Using SwiftUI &amp; SwiftData"><span class="badge">SWIFTDATA</span></div>
-      <div class="course-body"><h3>Build Gardening App Using SwiftUI &amp; SwiftData</h3><p>This course teaches you to build a vegetable gardening app using SwiftUI and SwiftData, covering API fetching, offline data, harvesting tracking,…</p><div class="course-meta"><span>SwiftData</span><span>$149</span></div></div>
+      <div class="course-image actual"><img src="images/green-thumb-logo.png" alt="Build Gardening App Using SwiftUI &amp; SwiftData"><span class="badge">SWIFTDATA</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Build Gardening App Using SwiftUI &amp; SwiftData</h3><p>This course teaches you to build a vegetable gardening app using SwiftUI and SwiftData, covering API fetching, offline data, harvesting tracking,…</p><div class="course-meta"><span>SwiftData</span><span class="course-pricing"><del class="course-old-price">$149</del><strong class="course-new-price">$29</strong><small class="course-saving">Save $120</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/skip-fundamentals-build-native-ios-and-android-apps">
-      <div class="course-image actual"><img src="images/skip-logo.png" alt="Skip Fundamentals - Build Native iOS and Android Apps"><span class="badge">CROSS PLATFORM</span></div>
-      <div class="course-body"><h3>Skip Fundamentals - Build Native iOS and Android Apps</h3><p>Master Skip, the lightweight framework for building cross-platform apps. Learn JSON API integration, create a maps app, and implement on-device storage…</p><div class="course-meta"><span>Cross Platform</span><span>$149</span></div></div>
+      <div class="course-image actual"><img src="images/skip-logo.png" alt="Skip Fundamentals - Build Native iOS and Android Apps"><span class="badge">CROSS PLATFORM</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Skip Fundamentals - Build Native iOS and Android Apps</h3><p>Master Skip, the lightweight framework for building cross-platform apps. Learn JSON API integration, create a maps app, and implement on-device storage…</p><div class="course-meta"><span>Cross Platform</span><span class="course-pricing"><del class="course-old-price">$149</del><strong class="course-new-price">$39</strong><small class="course-saving">Save $110</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/full-stack-e-commerce-app-development-with-swiftui-node-js-and-postgres">
-      <div class="course-image actual"><img src="images/e-commerce.jpg" alt="Full Stack E-Commerce App Development with SwiftUI, Node.js, and Postgres"><span class="badge">FULL STACK</span></div>
-      <div class="course-body"><h3>Full Stack E-Commerce App Development with SwiftUI, Node.js, and Postgres</h3><p>Learn to build a full-stack e-commerce app using SwiftUI, Node.js, and Postgres, with features like user authentication, product management, order…</p><div class="course-meta"><span>Full Stack</span><span>$149</span></div></div>
+      <div class="course-image actual"><img src="images/e-commerce.jpg" alt="Full Stack E-Commerce App Development with SwiftUI, Node.js, and Postgres"><span class="badge">FULL STACK</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Full Stack E-Commerce App Development with SwiftUI, Node.js, and Postgres</h3><p>Learn to build a full-stack e-commerce app using SwiftUI, Node.js, and Postgres, with features like user authentication, product management, order…</p><div class="course-meta"><span>Full Stack</span><span class="course-pricing"><del class="course-old-price">$149</del><strong class="course-new-price">$49</strong><small class="course-saving">Save $100</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/swiftui-architecture-patterns-and-best-practices">
-      <div class="course-image actual"><img src="images/swiftui-architecture.png" alt="SwiftUI Architecture - Patterns and Best Practices"><span class="badge">SWIFTUI</span></div>
-      <div class="course-body"><h3>SwiftUI Architecture - Patterns and Best Practices</h3><p>This course teaches creating SwiftUI apps for Apple devices using the preferred MVVM design pattern. Explore real-world app development and understand…</p><div class="course-meta"><span>SwiftUI</span><span>$149</span></div></div>
+      <div class="course-image actual"><img src="images/swiftui-architecture.png" alt="SwiftUI Architecture - Patterns and Best Practices"><span class="badge">SWIFTUI</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>SwiftUI Architecture - Patterns and Best Practices</h3><p>This course teaches creating SwiftUI apps for Apple devices using the preferred MVVM design pattern. Explore real-world app development and understand…</p><div class="course-meta"><span>SwiftUI</span><span class="course-pricing"><del class="course-old-price">$149</del><strong class="course-new-price">$49</strong><small class="course-saving">Save $100</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/supabase-for-ios-developers-the-complete-bootcamp">
-      <div class="course-image actual"><img src="images/supabase-ios-developers.png" alt="Supabase for iOS Developers - The Complete Bootcamp"><span class="badge">FULL STACK</span></div>
-      <div class="course-body"><h3>Supabase for iOS Developers - The Complete Bootcamp</h3><p>Learn to integrate Supabase with your iOS apps in this comprehensive course, covering database setup, user authentication, real-time features, and…</p><div class="course-meta"><span>Full Stack</span><span>$149</span></div></div>
+      <div class="course-image actual"><img src="images/supabase-ios-developers.png" alt="Supabase for iOS Developers - The Complete Bootcamp"><span class="badge">FULL STACK</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Supabase for iOS Developers - The Complete Bootcamp</h3><p>Learn to integrate Supabase with your iOS apps in this comprehensive course, covering database setup, user authentication, real-time features, and…</p><div class="course-meta"><span>Full Stack</span><span class="course-pricing"><del class="course-old-price">$149</del><strong class="course-new-price">$49</strong><small class="course-saving">Save $100</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/swiftui-vapor-full-stack-ios-development-bootcamp">
-      <div class="course-image actual"><img src="images/full-stack-development.png" alt="Full Stack iOS Development Bootcamp"><span class="badge">FULL STACK</span></div>
-      <div class="course-body"><h3>Full Stack iOS Development Bootcamp</h3><p>Master full stack development with SwiftUI, Vapor, and Postgres for robust, scalable, secure web applications. Gain practical experience and enroll now!</p><div class="course-meta"><span>Full Stack</span><span>$197</span></div></div>
+      <div class="course-image actual"><img src="images/full-stack-development.png" alt="Full Stack iOS Development Bootcamp"><span class="badge">FULL STACK</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Full Stack iOS Development Bootcamp</h3><p>Master full stack development with SwiftUI, Vapor, and Postgres for robust, scalable, secure web applications. Gain practical experience and enroll now!</p><div class="course-meta"><span>Full Stack</span><span class="course-pricing"><del class="course-old-price">$197</del><strong class="course-new-price">$49</strong><small class="course-saving">Save $148</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/core-data-in-ios-the-complete-app-development-bootcamp">
-      <div class="course-image actual"><img src="images/core-data-bootcamp.png" alt="Core Data Bootcamp"><span class="badge">CORE DATA</span></div>
-      <div class="course-body"><h3>Core Data Bootcamp</h3><p>Learn Core Data for iOS app persistence with SwiftUI, CRUD, relationships, data management, and CloudKit.</p><div class="course-meta"><span>Core Data</span><span>$89</span></div></div>
+      <div class="course-image actual"><img src="images/core-data-bootcamp.png" alt="Core Data Bootcamp"><span class="badge">CORE DATA</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Core Data Bootcamp</h3><p>Learn Core Data for iOS app persistence with SwiftUI, CRUD, relationships, data management, and CloudKit.</p><div class="course-meta"><span>Core Data</span><span class="course-pricing"><del class="course-old-price">$89</del><strong class="course-new-price">$29</strong><small class="course-saving">Save $60</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/realitykit-fundamentals-a-guide-for-building-ar-applications">
-      <div class="course-image actual"><img src="images/realitykit.png" alt="RealityKit Fundamentals"><span class="badge">REALITYKIT</span></div>
-      <div class="course-body"><h3>RealityKit Fundamentals</h3><p>AR is the upcoming tech frontier. Learn to build AR apps with Apple&#x27;s RealityKit framework in this course to stay ahead.</p><div class="course-meta"><span>RealityKit</span><span>$89</span></div></div>
+      <div class="course-image actual"><img src="images/realitykit.png" alt="RealityKit Fundamentals"><span class="badge">REALITYKIT</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>RealityKit Fundamentals</h3><p>AR is the upcoming tech frontier. Learn to build AR apps with Apple&#x27;s RealityKit framework in this course to stay ahead.</p><div class="course-meta"><span>RealityKit</span><span class="course-pricing"><del class="course-old-price">$89</del><strong class="course-new-price">$29</strong><small class="course-saving">Save $60</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/swiftdata-build-apple-reminders-clone">
-      <div class="course-image actual"><img src="images/reminders-app-swiftdata.png" alt="Build Reminders App Clone Using SwiftData"><span class="badge">SWIFTDATA</span></div>
-      <div class="course-body"><h3>Build Reminders App Clone Using SwiftData</h3><p>In this practical course, build the clone of Apple Reminders using SwiftUI and SwiftData. Learn data management, UI design, task creating,…</p><div class="course-meta"><span>SwiftData</span><span>$129</span></div></div>
+      <div class="course-image actual"><img src="images/reminders-app-swiftdata.png" alt="Build Reminders App Clone Using SwiftData"><span class="badge">SWIFTDATA</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Build Reminders App Clone Using SwiftData</h3><p>In this practical course, build the clone of Apple Reminders using SwiftUI and SwiftData. Learn data management, UI design, task creating,…</p><div class="course-meta"><span>SwiftData</span><span class="course-pricing"><del class="course-old-price">$129</del><strong class="course-new-price">$29</strong><small class="course-saving">Save $100</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/reactive-programming-combine">
-      <div class="course-image actual"><img src="images/reactive-programming.png" alt="Reactive Programming in iOS Using Combine Framework"><span class="badge">SWIFT</span></div>
-      <div class="course-body"><h3>Reactive Programming in iOS Using Combine Framework</h3><p>Explore iOS Combine Framework for reactive, efficient app development. Tailored for iOS devs with Swift and UIKit/SwiftUI knowledge.</p><div class="course-meta"><span>Swift</span><span>$69</span></div></div>
+      <div class="course-image actual"><img src="images/reactive-programming.png" alt="Reactive Programming in iOS Using Combine Framework"><span class="badge">SWIFT</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Reactive Programming in iOS Using Combine Framework</h3><p>Explore iOS Combine Framework for reactive, efficient app development. Tailored for iOS devs with Swift and UIKit/SwiftUI knowledge.</p><div class="course-meta"><span>Swift</span><span class="course-pricing"><del class="course-old-price">$69</del><strong class="course-new-price">$19</strong><small class="course-saving">Save $50</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/swiftdata-bootcamp">
-      <div class="course-image actual"><img src="images/swiftdata-bootcamp.png" alt="SwiftData Bootcamp"><span class="badge">SWIFTDATA</span></div>
-      <div class="course-body"><h3>SwiftData Bootcamp</h3><p>Master SwiftData for seamless data persistence in Swift. Learn declarative code, relationships, querying, and develop robust, data-driven applications…</p><div class="course-meta"><span>SwiftData</span><span>$129</span></div></div>
+      <div class="course-image actual"><img src="images/swiftdata-bootcamp.png" alt="SwiftData Bootcamp"><span class="badge">SWIFTDATA</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>SwiftData Bootcamp</h3><p>Master SwiftData for seamless data persistence in Swift. Learn declarative code, relationships, querying, and develop robust, data-driven applications…</p><div class="course-meta"><span>SwiftData</span><span class="course-pricing"><del class="course-old-price">$129</del><strong class="course-new-price">$39</strong><small class="course-saving">Save $90</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/introduction-to-server-driven-ui-in-ios-swift-swiftui">
-      <div class="course-image actual"><img src="images/server-driven-ui.png" alt="Beginning Server Driven UI"><span class="badge">FULL STACK</span></div>
-      <div class="course-body"><h3>Beginning Server Driven UI</h3><p>Discover Server-Driven UI, enabling instant app interface updates without version submission. Learn iOS implementation, advantages, and architecture.</p><div class="course-meta"><span>Full Stack</span><span>$197</span></div></div>
+      <div class="course-image actual"><img src="images/server-driven-ui.png" alt="Beginning Server Driven UI"><span class="badge">FULL STACK</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Beginning Server Driven UI</h3><p>Discover Server-Driven UI, enabling instant app interface updates without version submission. Learn iOS implementation, advantages, and architecture.</p><div class="course-meta"><span>Full Stack</span><span class="course-pricing"><del class="course-old-price">$197</del><strong class="course-new-price">$39</strong><small class="course-saving">Save $158</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/swiftui-for-mac-a-comprehensive-development-bootcamp">
-      <div class="course-image actual"><img src="images/macos-apps.png" alt="Programming macOS Using SwiftUI"><span class="badge">SWIFTUI</span></div>
-      <div class="course-body"><h3>Programming macOS Using SwiftUI</h3><p>macOS SwiftUI course: basics, state management, MVVM. Projects: Reminders (Core Data), Maps (NSViewRepresentable), Stocks (Web APIs, graphs).</p><div class="course-meta"><span>SwiftUI</span><span>$49</span></div></div>
+      <div class="course-image actual"><img src="images/macos-apps.png" alt="Programming macOS Using SwiftUI"><span class="badge">SWIFTUI</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Programming macOS Using SwiftUI</h3><p>macOS SwiftUI course: basics, state management, MVVM. Projects: Reminders (Core Data), Maps (NSViewRepresentable), Stocks (Web APIs, graphs).</p><div class="course-meta"><span>SwiftUI</span><span class="course-pricing"><del class="course-old-price">$49</del><strong class="course-new-price">$29</strong><small class="course-saving">Save $20</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/p/mastering-swiftui-mapkit-the-complete-guide">
-      <div class="course-image actual"><img src="images/mapkit.png" alt="Mastering MapKit in SwiftUI"><span class="badge">SWIFTUI</span></div>
-      <div class="course-body"><h3>Mastering MapKit in SwiftUI</h3><p>Harness SwiftUI and MapKit for compelling, location-aware apps. From map display to real-time user location and route navigation, learn expert skills.</p><div class="course-meta"><span>SwiftUI</span><span>$129</span></div></div>
+      <div class="course-image actual"><img src="images/mapkit.png" alt="Mastering MapKit in SwiftUI"><span class="badge">SWIFTUI</span><span class="course-sale-badge">Sale</span></div>
+      <div class="course-body"><h3>Mastering MapKit in SwiftUI</h3><p>Harness SwiftUI and MapKit for compelling, location-aware apps. From map display to real-time user location and route navigation, learn expert skills.</p><div class="course-meta"><span>SwiftUI</span><span class="course-pricing"><del class="course-old-price">$129</del><strong class="course-new-price">$29</strong><small class="course-saving">Save $100</small></span></div></div>
     </a>
 <a class="course-card" href="https://azamsharp.teachable.com/courses/azamsharp-pro-for-all-content/lectures/62552061">
       <div class="course-image actual"><img src="images/reminders-app.png" alt="Build Apple Reminders Clone in SwiftUI"><span class="badge">SWIFTUI</span></div>
@@ -851,7 +860,7 @@
           <h2>Start building better apps today.</h2>
           <p>Explore the course library or unlock the complete AzamSharp School catalog with membership.</p>
           <div class="hero-actions" style="justify-content:center">
-            <a class="btn btn-light" href="#courses">Explore Courses</a>
+            <a class="btn btn-light" href="#all-courses">Explore Courses</a>
             <a class="btn btn-secondary" style="border-color:rgba(7,16,29,.25); color:#07101d; background:rgba(255,255,255,.22)" href="#membership">Become a Member</a>
           </div>
         </div>
@@ -863,7 +872,7 @@
     <div class="container">
       <div class="footer-grid">
         <div><a class="brand" href="#">Azam<span>Sharp</span></a><p>Practical courses for modern iOS and AI developers.</p></div>
-        <div><h4>Learn</h4><a href="#courses">Courses</a><a href="books.html">Books</a><a href="workshops.html">Workshops</a><a href="#membership">Membership</a></div>
+        <div><h4>Learn</h4><a href="#all-courses">Courses</a><a href="books.html">Books</a><a href="workshops.html">Workshops</a><a href="#membership">Membership</a></div>
         <div><h4>School</h4><a href="#about">About Azam</a><a href="https://azamsharp.teachable.com/p/tutorials">Tutorials</a><a href="https://azamsharp.teachable.com/p/newsletter">Newsletter</a></div>
         <div><h4>Connect</h4><a href="https://twitter.com/azamsharp">X / Twitter</a><a href="mailto:azam@azamsharp.com">azam@azamsharp.com</a></div>
       </div>
